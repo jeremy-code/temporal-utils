@@ -40,10 +40,29 @@ describe("parseTemporal", () => {
   });
 
   describe("value correctness", () => {
-    test("creates a ZonedDateTime in local timezone", () => {
+    test("creates a ZonedDateTime in UTC when not specified", () => {
       expect(
         parseTemporal(dateStr, formatStr, "zonedDateTime").timeZoneId,
-      ).toBe(Temporal.Now.timeZoneId());
+      ).toBe("UTC");
+    });
+
+    test("parses ZonedDateTime", () => {
+      expect(
+        parseTemporal(
+          "2025-05-14T13:45:30.123Z",
+          "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+          "zonedDateTime",
+        ),
+      ).toMatchObject({
+        year: 2025,
+        month: 5,
+        day: 14,
+        hour: 13,
+        minute: 45,
+        second: 30,
+        millisecond: 123,
+        timeZoneId: "UTC",
+      });
     });
 
     test.for([
